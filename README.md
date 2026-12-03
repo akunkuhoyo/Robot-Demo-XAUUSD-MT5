@@ -13,3 +13,12 @@ The EA uses an EMA crossover with ATR-based stop-loss/take-profit and position s
 - [Download setup guide](https://raw.githubusercontent.com/akunkuhoyo/Robot-Demo-XAUUSD-MT5/main/PANDUAN_EXNESS_WINDOWS.txt)
 
 See the guide before compiling or testing. Use only an Exness MT5 demo account first. Never share account passwords or OTPs.
+
+
+## Versi M1 demo
+
+- [Download paket ZIP M1](Robot_Demo_M1_XAUUSD_Windows.zip)
+- [Kode sumber M1](Robot_Demo_M1.mq5)
+- [Panduan pemasangan dan pengujian M1](PANDUAN_BACA_DULU.txt)
+
+Versi M1 memakai aturan EMA/ATR, bukan AI terlatih. Ini prototipe yang belum dikompilasi atau diuji di MT5 dan hanya untuk akun demo/Strategy Tester. Kompilasi di MetaEditor dan uji sebelum dipakai. Tidak ada jaminan akurasi atau keuntungan.

@@ -1,0 +1,26 @@
+ROBOT DEMO MT5 M1 XAUUSD — PANDUAN WINDOWS
+
+STATUS: PROTOTIPE; SOURCE .MQ5 BELUM DIKOMPILASI ATAU DIUJI DI MT5.
+Paket ini bukan .EX5 siap jalan. Perlu compile di MetaEditor dan menguji sendiri. Ini EA berbasis aturan EMA/ATR, BUKAN AI terlatih. Tidak ada jaminan profit, akurasi, setiap sinyal tertangkap, atau eksekusi bebas kesalahan. EA memblokir akun real dan hanya mengizinkan akun demo atau Strategy Tester.
+
+APA YANG DILAKUKAN
+- Default M1: setiap candle baru, arah EMA 9 dan EMA 21 dan kemiringan EMA 9 pada candle yang sudah selesai dipakai sebagai sinyal buy/sell. Bila tren tetap sama, EA dapat mencari entry lagi pada candle berikutnya. Ini tidak berarti satu order setiap menit: kondisi lain harus terpenuhi.
+- EA menghitung SL dengan ATR 14 (default 2 x ATR), TP default 1,5 x jarak SL, dan mengirim keduanya bersama order. Setelah order diterima, cek SL dan TP benar-benar muncul di tab Trade; jika tidak, kelola posisi manual. SL/TP tidak dijamin dieksekusi pada harga yang tepat karena gap, slippage dan kondisi broker.
+- RiskPercent default 0,5% ekuitas PER POSISI, bukan batas kerugian pasti. Maksimal input 1%. Risiko total bisa lebih tinggi dari perkiraan karena dua posisi, komisi, slippage, gap dan perubahan pasar.
+- MaxPositions default 2, bisa disetel 1 sampai 3, menghitung semua posisi pada simbol chart termasuk posisi manual/EA lain. Pada akun netting maksimum 1 posisi per simbol. Jangan pasang robot ini beberapa kali pada simbol dan akun yang sama: pemeriksaan bukan kunci bersama dan batas dapat terlampaui.
+- EA dapat melewatkan entry saat indikator atau koneksi belum siap, spread tinggi, margin kurang, lot minimum melebihi risiko, posisi mencapai batas, Algo Trading mati atau broker menolak order. Tidak ada grid, martingale, trailing stop, filter berita, model AI, atau proteksi rugi harian.
+
+CARA MEMASANG
+1. Siapkan laptop Windows, internet, MT5 desktop dan akun demo Exness MT5. Ekstrak ZIP.
+2. Buka MT5, login akun demo. File > Open Data Folder > MQL5 > Experts. Salin Robot_Demo_M1.mq5 ke folder Experts.
+3. Tekan F4, buka file di MetaEditor, tekan F7. Lanjut hanya jika tab Errors menunjukkan 0 errors. Hasil compile adalah Robot_Demo_M1.ex5. Jika gagal, kirim teks errors untuk perbaikan.
+4. Kembali ke MT5, Navigator > Expert Advisors > klik kanan > Refresh.
+5. Tekan Ctrl+R. Di Strategy Tester, pilih robot, simbol emas Exness yang tepat (nama dan akhiran bisa berbeda), M1, rentang historis panjang, dan model tick paling realistis. Jalankan dan cek tab Results, Graph, Journal, order dan SL/TP. Data, spread dan komisi mempengaruhi hasil; hasil masa lalu tidak menjamin masa depan.
+6. Jalankan terlebih dahulu hanya di demo: buka chart simbol emas, seret robot ke chart, pada pengaturan EA centang Allow Algo Trading dan aktifkan tombol Algo Trading MT5. Pastikan juga Tools > Options > Expert Advisors mengizinkan Algo Trading. Pasang hanya satu kali pada simbol yang sama.
+7. Pantau posisi dan SL/TP pada tab Trade, serta pesan pada Experts dan Journal. Bila terjadi error, hentikan EA dan kelola posisi manual. Menonaktifkan EA atau mematikan laptop TIDAK otomatis menutup posisi.
+8. Untuk memantau dari HP, login ke akun dan server demo MT5 yang sama di aplikasi MT5 Android. HP menampilkan posisi/history; analisis dan pengiriman order robot tetap di laptop.
+9. Tanpa VPS: laptop harus menyala, tidak sleep, internet tersambung, MT5 tetap terbuka dan Algo Trading menyala. Jika koneksi/laptop mati, EA berhenti menganalisis; SL/TP yang diterima server biasanya tetap tersimpan, tetapi periksa pada broker dan MT5. Trailing dan pengelolaan yang butuh EA tidak berjalan saat laptop mati.
+
+INPUT UTAMA
+SignalTimeframe=PERIOD_M1, FastEMA=9, SlowEMA=21, ATRPeriod=14, StopATR=2.0, RewardRisk=1.5, RiskPercent=0.5, MaxPositions=2, MaxSpreadATR=0.20.
+Ini bukan parameter yang telah dikalibrasi untuk Exness atau terbukti menguntungkan. Untuk risiko lebih rendah dalam demo pilih MaxPositions=1. Jangan membagikan password atau OTP.
