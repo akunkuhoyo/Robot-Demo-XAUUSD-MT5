@@ -1,0 +1,40 @@
+ROBOT DEMO XAUUSD - MT5 WINDOWS DAN EXNESS
+=========================================
+
+PERINGATAN
+Paket ini berisi kode sumber Expert Advisor (EA), belum aplikasi EX5 yang dikompilasi. Source belum diuji dengan MetaEditor, Exness, Strategy Tester, atau data pasar XAUUSD. Ini prototipe aturan EMA/ATR, BUKAN AI terlatih dan bukan strategi yang terbukti menguntungkan. Tidak ada jaminan profit, semua sinyal tertangkap, maupun eksekusi tanpa kesalahan. Robot dirancang hanya untuk akun demo atau Strategy Tester dan tidak akan membuka posisi pada akun real.
+
+PERSIAPAN
+- Laptop Windows dengan MT5 desktop dan internet.
+- Akun demo Exness berbasis MT5 (bukan akun platform Exness).
+- MT5 Android untuk memantau akun demo yang sama.
+- Pilih simbol emas yang tersedia di Market Watch; nama simbol dapat memiliki akhiran.
+
+KOMPILASI
+1. Buka MT5 desktop dan login ke akun demo MT5 Exness.
+2. Pilih File > Open Data Folder > MQL5 > Experts.
+3. Salin Robot_Demo_MT5.mq5 ke folder Experts.
+4. Tekan F4 untuk membuka MetaEditor, buka file tersebut, lalu tekan F7.
+5. Hanya lanjut jika tab Errors menunjukkan 0 errors. Hasil kompilasi akan membuat file EX5. Jika ada error, jangan aktifkan robot.
+
+UJI
+1. Buka View > Strategy Tester (Ctrl+R), pilih EA, simbol emas, timeframe H1, data historis dan model tick yang realistis.
+2. Periksa Results, Graph dan Journal. Perhatikan spread, komisi, slippage, dan order yang ditolak.
+3. Backtest bukan bukti hasil masa depan. Lanjutkan hanya dengan pengujian akun demo yang cukup lama.
+
+PENGGUNAAN DEMO
+1. Buka chart simbol emas Exness.
+2. Pasang EA dari Navigator > Expert Advisors.
+3. Pastikan Allow Algo Trading dan tombol Algo Trading aktif.
+4. Default: H1, EMA 20/50, ATR 14, SL sekitar 2 x ATR, TP 1.5 x jarak SL, risiko hitungan 0.5% ekuitas (input maksimum 1%). Belum dikalibrasi untuk broker/XAUUSD dan bukan rekomendasi profit.
+5. EA mengecek candle yang selesai. EA melewati sinyal bila spread tinggi, data belum siap, ada posisi pada simbol yang sama, lot di bawah minimum, margin kurang, atau broker menolak order.
+6. Periksa tab Trade untuk memastikan posisi dan SL/TP benar-benar tercatat; cek Experts dan Journal untuk detail. Tidak ada trailing stop atau pengelolaan posisi saat EA dihentikan.
+
+PANTAU DARI ANDROID
+1. Tambahkan akun MT5 yang sama pada MT5 Android.
+2. Pilih server Exness yang sama persis dan login ke akun demo MT5 yang sama. Jangan membagikan password, OTP atau kunci API.
+3. Tab Trade menampilkan posisi aktif, SL/TP dan profit/loss; History menampilkan transaksi selesai. Pesan detail EA di tab Experts laptop tidak otomatis tampil di HP.
+4. Laptop harus menyala, MT5 terbuka dan terhubung, serta Algo Trading aktif. Jika laptop tidur/mati atau internet putus, robot berhenti menganalisis dan mengirim order. Posisi yang sudah terbuka tetap mengikuti server/broker, tetapi pantau langsung.
+
+STRATEGI DAN BATASAN
+Sinyal: EMA cepat melintasi EMA lambat pada candle selesai. SL dihitung dari ATR; TP memakai rasio reward/risk. Lot diperkirakan dengan OrderCalcProfit. Spread, komisi, slippage, gap dan eksekusi dapat membuat kerugian berbeda. SL bukan jaminan batas rugi. Tidak ada berita otomatis, model AI, multi-symbol, trailing stop, atau jaminan semua sinyal terdeteksi.
