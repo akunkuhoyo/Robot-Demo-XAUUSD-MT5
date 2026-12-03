@@ -1,0 +1,15 @@
+# Robot Demo XAUUSD - MT5 Windows / Exness
+
+**Status: source prototype only — not compiled, not broker-tested, and not a trained AI.**
+
+This repository contains:
+- [Expert Advisor source](Robot_Demo_MT5.mq5)
+- [Windows / Exness setup guide](PANDUAN_EXNESS_WINDOWS.txt)
+
+The EA uses an EMA crossover with ATR-based stop-loss/take-profit and position sizing. It is intentionally restricted to demo accounts or Strategy Tester. No profit, accuracy, uninterrupted execution, or error-free operation is guaranteed.
+
+## Download source
+- [Download EA source (.mq5)](https://raw.githubusercontent.com/akunkuhoyo/Robot-Demo-XAUUSD-MT5/main/Robot_Demo_MT5.mq5)
+- [Download setup guide](https://raw.githubusercontent.com/akunkuhoyo/Robot-Demo-XAUUSD-MT5/main/PANDUAN_EXNESS_WINDOWS.txt)
+
+See the guide before compiling or testing. Use only an Exness MT5 demo account first. Never share account passwords or OTPs.
