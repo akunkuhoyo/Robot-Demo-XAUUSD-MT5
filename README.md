@@ -31,3 +31,12 @@ Versi M1 memakai aturan EMA/ATR, bukan AI terlatih. Ini prototipe yang belum dik
 - [Panduan demo](PANDUAN_2_POSISI.txt)
 
 Dua order searah diajukan berurutan pada satu sinyal di akun hedging, hanya bila semua syarat terpenuhi. Risiko berlaku per posisi; tidak dijamin kedua order tereksekusi. Demo saja; belum dikompilasi atau diuji di MT5 dan bukan AI terlatih.
+
+
+## Versi AI eksperimen akun demo IDR
+
+- [Unduh ZIP AI demo](Robot_AI_Demo_5000_IDR_MT5.zip)
+- [Kode sumber EA](Robot_AI_Demo_IDR.mq5)
+- [Panduan](PANDUAN_AI_DEMO.txt)
+
+Model regresi logistik dilatih ulang dari candle. Belum dikompilasi, diuji atau divalidasi, dan tidak menjamin akurasi atau profit. Target floating Rp5.000 per posisi mengecualikan komisi dan tidak menjamin hasil realisasi. Khusus demo IDR/hedging.
