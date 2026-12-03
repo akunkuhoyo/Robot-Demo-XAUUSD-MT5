@@ -22,3 +22,12 @@ See the guide before compiling or testing. Use only an Exness MT5 demo account f
 - [Panduan pemasangan dan pengujian M1](PANDUAN_BACA_DULU.txt)
 
 Versi M1 memakai aturan EMA/ATR, bukan AI terlatih. Ini prototipe yang belum dikompilasi atau diuji di MT5 dan hanya untuk akun demo/Strategy Tester. Kompilasi di MetaEditor dan uji sebelum dipakai. Tidak ada jaminan akurasi atau keuntungan.
+
+
+## Versi dua posisi demo
+
+- [Unduh ZIP dua posisi](Robot_Demo_M1_2_Posisi_MT5.zip)
+- [Kode sumber EA](Robot_Demo_M1_2Posisi.mq5)
+- [Panduan demo](PANDUAN_2_POSISI.txt)
+
+Dua order searah diajukan berurutan pada satu sinyal di akun hedging, hanya bila semua syarat terpenuhi. Risiko berlaku per posisi; tidak dijamin kedua order tereksekusi. Demo saja; belum dikompilasi atau diuji di MT5 dan bukan AI terlatih.

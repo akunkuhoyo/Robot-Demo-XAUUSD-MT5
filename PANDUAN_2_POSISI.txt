@@ -1,0 +1,20 @@
+ROBOT DEMO M1 - DUA POSISI PER SINYAL
+
+STATUS: Prototipe kode sumber MQ5; belum dikompilasi dan belum diuji di MetaEditor, Strategy Tester atau Exness. Bukan AI terlatih, tidak ada jaminan akurasi atau profit. Dibatasi akun demo dan Strategy Tester; penggunaan akun real diblokir dalam kode.
+
+CARA KERJA
+- Saat sinyal M1 EMA muncul, EA mencoba dua order pasar searah secara berurutan di akun hedging. Ini dua permintaan terpisah, bukan satu transaksi atomik. Tidak dijamin keduanya terbuka: broker dapat menolak, koneksi putus, harga berubah, atau SL/TP/lot/margin tidak memenuhi syarat. Satu posisi dapat tersisa sendirian. Cek tab Trade dan Experts.
+- EA hanya memulai pasangan jika tidak ada posisi apa pun pada simbol chart. EA menghitung semua posisi manual/EA lain. Order tertunda tidak dihitung dan bisa aktif kemudian. Jangan jalankan lebih dari satu EA pada simbol dan akun yang sama; pembatasan bukan penguncian lintas EA.
+- SL/TP dihitung dan dikirim untuk tiap order. EA menunggu order pertama dinyatakan selesai dan posisi dengan SL/TP terlihat sebelum mencoba order kedua. SL/TP dan posisi order kedua harus diperiksa manual setelah eksekusi. Eksekusi, spread, gap, komisi, slippage atau penolakan broker dapat membuat risiko aktual lebih besar atau berbeda.
+- RiskPercent = 0.5 per posisi secara default; dua posisi berarti perkiraan risiko gabungan sekitar 1% ekuitas pada SL, bukan jaminan batas kerugian. Jika 0.7 per posisi maka sekitar 1.4% gabungan, sebelum biaya dan slippage. Jangan menaikkan risiko untuk memaksa entry. EA tidak membulatkan lot ke atas; jika lot berdasarkan risiko lebih kecil daripada lot minimum broker, sinyal dilewati.
+- Log Experts menampilkan risk budget, perkiraan kerugian lot minimum dalam mata uang akun, lot minimum, raw lot, dan jarak SL ketika ukuran lot terlalu kecil. Nilai ini perkiraan saat itu dan tidak termasuk semua biaya.
+- Akun netting tidak membuka dua posisi terpisah; EA melewatkan sinyal. EA tidak mengelola trailing stop, tidak menutup posisi saat dihentikan, dan tidak ada proteksi rugi harian.
+
+INSTALASI WINDOWS
+1. Ekstrak ZIP. Login ke akun demo Exness MT5 di laptop. File > Open Data Folder > MQL5 > Experts, salin Robot_Demo_M1_2Posisi.mq5.
+2. Tekan F4 di MT5, buka file pada MetaEditor dan tekan F7. Lanjut hanya jika 0 errors. Jika error, kirim pesan error untuk diperbaiki. Hasil kompilasi adalah Robot_Demo_M1_2Posisi.ex5.
+3. MT5 > Navigator > Expert Advisors > klik kanan > Refresh. Uji terlebih dahulu dengan Ctrl+R, pilih robot baru, XAUUSDm atau simbol broker yang sesuai, M1, deposit/mata uang demo yang sesuai, dan rentang data memadai. Pilih model tick yang realistis jika tersedia. Periksa hasil, posisi, SL/TP dan Journal. Tidak ada jaminan kinerja masa depan.
+4. Lepaskan robot lama dari chart dengan klik kanan chart > Expert List atau Expert Advisors > Remove. Periksa juga chart lain agar robot lama tidak berjalan pada simbol yang sama. Menghapus EA tidak menutup posisi atau pending order.
+5. Pada chart XAUUSDm akun demo, seret Robot_Demo_M1_2Posisi dari Navigator ke chart. Tab Common: centang Allow Algo Trading, klik OK. Pastikan Algo Trading pada MT5 aktif. Mengaktifkannya berlaku untuk EA lain juga. Di Inputs cek MaxPositions=2 dan RiskPercent=0.5 default. EA menunggu candle baru dan syarat sinyal.
+6. Pantau Trade dan Experts. Posisi mungkin satu, dua atau tidak ada; pastikan SL dan TP untuk setiap posisi. Jika ada posisi yang tidak terlindungi, kelola secara manual. Jangan bagikan password atau OTP.
+7. Tanpa VPS laptop wajib menyala, tidak sleep, internet aktif, MT5 terbuka dan Algo Trading diizinkan. Saat laptop atau koneksi mati, EA berhenti menganalisis; posisi dan pending order tidak otomatis ditutup. Cek ke broker jika ragu.
